@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Nyatop Admin</title>
+<style>
+:root{--bg:#F8F2F9;--surface:#fff;--ink:#26162E;--muted:#6B5A75;--line:#E4D8E8;--accent:#5E2A7E;--pink:#D6246E;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#171020;--surface:#22172D;--ink:#F3EDF6;--muted:#B3A5BD;--line:#382845;--accent:#C79BE6;--pink:#F06BA5;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top,0) 0 6rem}
+header{padding:1rem;border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:1.15rem}
+header p{margin:.2rem 0 0;color:var(--muted);font-size:.9rem}
+main{max-width:720px;margin:0 auto;padding:1rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:.8rem;padding:0 1rem}
+summary{cursor:pointer;font-weight:700;padding:1rem 0}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:1rem}
+details>*:last-child{margin-bottom:1rem}
+.f{display:grid;gap:.3rem;margin-bottom:.9rem}
+.f span{font-weight:600;font-size:.92rem}
+.f small,.muted{color:var(--muted);font-size:.85rem}
+input,select,textarea{width:100%;padding:.7rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=color]{height:46px;padding:.2rem}
+input[type=checkbox]{width:auto}
+textarea{min-height:90px;resize:vertical}
+.chk{display:flex;gap:.5rem;align-items:center;margin:.3rem 0 .9rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+.row{border:1px solid var(--line);border-radius:14px;padding:.9rem;margin-bottom:.8rem}
+button{font:inherit;font-weight:600;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--accent);padding:.55rem 1.1rem;cursor:pointer}
+button.x{margin:.2rem 0 .6rem;font-size:.9rem;padding:.4rem .9rem}
+.pv{display:block;max-width:100%;height:120px;object-fit:cover;border-radius:12px;margin-top:.6rem}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom,0px));z-index:6}
+.bar .in{max-width:720px;margin:0 auto;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+#publish{background:var(--accent);color:var(--bg);color:#fff}
+@media (prefers-color-scheme:dark){#publish{color:#1B0F26}}
+#msg{flex:1 1 100%;margin:0;font-size:.92rem;min-height:1.3em}
+#msg.good{color:#1E8E4E}#msg.bad{color:#C0392B}
+</style>
+</head>
+<body>
+<header>
+  <h1>Nyatop site editor</h1>
+  <p>Change your text, prices, hours and photos, then press Publish.</p>
+</header>
+<main>
+  <div id="sections"><p class="muted">Loading…</p></div>
+</main>
+<div class="bar">
+  <div class="in">
+    <p id="msg" role="status"></p>
+    <button id="publish" type="button">Publish</button>
+    <button id="download" type="button">Download backup</button>
+    <button id="import" type="button">Import file</button>
+    <input id="file" type="file" accept="application/json,.json" hidden>
+  </div>
+</div>
+<script src="admin.js"></script>
+</body>
+</html>
