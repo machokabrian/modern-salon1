@@ -40,7 +40,7 @@ function boot(cfg) {
   function fmtHour(h) { return ((h + 11) % 12 + 1) + (h >= 12 ? "pm" : "am"); }
   function pad(n) { return String(n).padStart(2, "0"); }
   function isoDate(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
-  function nakuruNow() {   // the salon’s own local time, whatever the visitor’s device says
+  function salonNow() {   // the salon’s own local time, whatever the visitor’s device says
     try { return new Date(new Date().toLocaleString("en-US", { timeZone: B.timezone })); } catch (e) { return new Date(); }
   }
 
@@ -49,10 +49,10 @@ function boot(cfg) {
   function applyContacts() {
     $("#addr").textContent = B.address || "";
     var ph = $("#phoneLink");
-    ph.textContent = B.phone || "";
+    ph.textContent = B.phoneDisplay || B.phone || "";
     ph.href = "tel:" + (B.phone || "").replace(/[^\d+]/g, "");
     $("#waBtn").href = "https://wa.me/" + WHATSAPP;
-    $(".map").src = "https://www.google.com/maps?q=" + encodeURIComponent(B.mapQuery || B.address || "") + "&z=15&output=embed";
+    $(".map").src = "https://www.google.com/maps?q=" + encodeURIComponent(B.mapQuery || B.address || "") + "&z=16&output=embed";
   }
   // payment methods added in the admin page; hidden when none are switched on
   function activePayments() {
@@ -134,7 +134,8 @@ function boot(cfg) {
   function applyContent() {
     var mk = function (t, txt) { var e = document.createElement(t); if (txt != null) e.textContent = txt; return e; };
     document.title = B.name;
-    var words = B.name.trim().split(" "), last = words.pop(), logo = $(".logo");
+    // the header logo uses the short name when one is set, so it fits on a phone
+    var words = (B.shortName || B.name).trim().split(" "), last = words.pop(), logo = $(".logo");
     logo.textContent = words.length ? words.join(" ") + " " : "";
     logo.appendChild(mk("b", last));
     $(".pill").textContent = B.pill;
@@ -257,7 +258,7 @@ function boot(cfg) {
   });
 
   /* ---------- opening hours and open-now status ---------- */
-  var now = nakuruNow(), today = now.getDay(), tbl = $("#hours");
+  var now = salonNow(), today = now.getDay(), tbl = $("#hours");
   hours.forEach(function (h, i) {
     var tr = document.createElement("tr");
     if (i === today) tr.className = "today";
@@ -311,7 +312,7 @@ function boot(cfg) {
     if (!date) { timeOption("", "Choose a date first"); return; }
     var w = hours[new Date(date + "T12:00:00").getDay()][1];
     if (!w) { timeOption("", "Closed on this day"); return; }
-    var n = nakuruNow(), earliest = date === isoDate(n) ? n.getHours() * 60 + n.getMinutes() + 30 : 0;
+    var n = salonNow(), earliest = date === isoDate(n) ? n.getHours() * 60 + n.getMinutes() + 30 : 0;
     var last = w[1] * 60 - minutesOf(services[select.value].d), count = 0;
     timeOption("", "Select a time");
     for (var m = w[0] * 60; m <= last; m += 30) {
