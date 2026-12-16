@@ -75,16 +75,18 @@
     root.append(
       section("Business and location", [
         field("Business name", b, "name"),
+        field("Short name for the header logo", b, "shortName", { ph: "Nyatop Beauty", hint: "A shorter version of the name so it fits on a phone. Leave empty to use the full name." }),
         field("Address shown on the site", b, "address"),
-        field("Map search (address or lat,lng)", b, "mapQuery", { hint: "What Google Maps should show and give directions to, for example “Westlands, Nairobi, Kenya” or “-1.2634,36.8008”." }),
+        field("Map search (address, plus code or lat,lng)", b, "mapQuery", { hint: "What Google Maps should show and give directions to, for example “PPXM+PMQ Nyatop Beauty & Cosmetics, Molo, Kenya” or “-0.2500,35.7300”." }),
         h("div", { className: "grid" }, [
-          field("Phone shown on the site", b, "phone"),
-          field("WhatsApp number", b, "whatsapp", { type: "tel", hint: "Country code first, digits only. Kenya 0110 922 252 becomes 254110922252." })
+          field("Phone for the call button", b, "phone", { type: "tel", hint: "With country code, for example +254706111542." }),
+          field("Phone as shown on the site", b, "phoneDisplay", { ph: "0706 111 542", hint: "How visitors see the number. Leave empty to show the number on the left." }),
+          field("WhatsApp number", b, "whatsapp", { type: "tel", hint: "Country code first, digits only. Kenya 0706 111 542 becomes 254706111542." })
         ]),
         field("Time zone", b, "timezone", { list: "tz", ph: "Africa/Nairobi", hint: "Controls “Open now” and the booking times." }), tzBtn,
         h("div", { className: "grid" }, [
-          field("Currency code", b, "currency", { list: "cur", ph: "KES", hint: "KES, USD, EUR, GBP, NGN…" }),
-          field("Language / region", b, "locale", { ph: "en-KE", hint: "Sets number and date style: en-US, en-GB, fr-FR…" })
+          field("Currency code", b, "currency", { list: "cur", ph: "KES", hint: "KES for Kenya Shillings (KSh)." }),
+          field("Language / region", b, "locale", { ph: "en-KE", hint: "Sets number and date style: en-KE, en-GB, en-US…" })
         ]),
         datalist("tz", "timeZone"), datalist("cur", "currency")
       ]),
@@ -94,9 +96,9 @@
         field("Intro paragraph", b, "intro", { area: true }),
         field("Note above the price list", b, "servicesNote", { area: true })
       ]),
-      section("Numbers under the title", [listBlock(cfg.stats, function (s) {
-        return [h("div", { className: "grid" }, [field("Number", s, "v"), field("Label", s, "l")])];
-      }, function () { return { v: "", l: "" }; }, "Add a number")]),
+      section("Words under the title", [listBlock(cfg.stats, function (s) {
+        return [h("div", { className: "grid" }, [field("Big word or number", s, "v"), field("Label", s, "l")])];
+      }, function () { return { v: "", l: "" }; }, "Add one")]),
       section("Photos (Cloudinary)", [
         h("p", { className: "muted", text: "Photos upload to your Cloudinary account using the details in the Publishing section at the bottom." })
       ].concat(["hero", "hair", "barber", "nails", "spa"].map(function (k) {
@@ -113,7 +115,7 @@
       })),
       section("Services and prices", [listBlock(cfg.services, function (s) {
         return [field("Service", s, "n"),
-          h("div", { className: "grid" }, [field("Length", s, "d", { hint: "45 min, 2 hr, 1 hr 30 min" }), field("Starting price", s, "p", { type: "number", min: 0, step: "any" })]),
+          h("div", { className: "grid" }, [field("Length", s, "d", { hint: "45 min, 2 hr, 1 hr 30 min" }), field("Starting price (KSh)", s, "p", { type: "number", min: 0, step: "any", hint: "Whole shillings, for example 1500." })]),
           catSelect(s, "c")];
       }, function () { return { n: "", d: "60 min", p: 0, c: "hair" }; }, "Add a service")]),
       section("Opening hours (24-hour clock)", cfg.hours.map(function (d) {
@@ -126,24 +128,24 @@
       section("Payment methods", [
         h("p", { className: "muted", text: "Methods you switch on appear on your website in a Payment options section. Switch them all off to hide it." }),
         field("Message above the methods", cfg.payments, "note", { area: true }),
-        h("datalist", { id: "paytypes" }, ["Cash", "Card", "Cash App", "Zelle", "Venmo", "PayPal", "Apple Pay", "M-Pesa", "Bank transfer", "Stripe payment link"].map(function (t) { return h("option", { value: t }); })),
-        h("p", { className: "muted", text: "Deposits: after someone books, the site shows how much to pay and your payment buttons. PayPal.me and Cash App links get the amount filled in; a Stripe payment link has a fixed amount, so create one for your deposit. The site cannot tell whether a deposit was paid, so check your account before confirming." }),
+        h("datalist", { id: "paytypes" }, ["Cash", "M-Pesa", "Card", "Bank transfer", "Airtel Money", "PayPal", "Stripe payment link"].map(function (t) { return h("option", { value: t }); })),
+        h("p", { className: "muted", text: "Deposits: after someone books, the site shows how much to pay and your payment buttons. PayPal.me links get the amount filled in; a Stripe payment link has a fixed amount, so create one for your deposit. M-Pesa shows your till or paybill details for the customer to copy. The site cannot tell whether a deposit was paid, so check your account before confirming." }),
         check("Ask for a deposit when someone books", cfg.payments.deposit, "on"),
         (function () {
           var d = cfg.payments.deposit, sel = h("select");
-          sel.appendChild(h("option", { value: "fixed", text: "Fixed amount" })); sel.appendChild(h("option", { value: "percent", text: "Percent of the service price" }));
+          sel.appendChild(h("option", { value: "fixed", text: "Fixed amount (KSh)" })); sel.appendChild(h("option", { value: "percent", text: "Percent of the service price" }));
           sel.value = d.mode; sel.onchange = function () { d.mode = sel.value; };
           return h("label", { className: "f" }, [h("span", { text: "Deposit type" }), sel]);
         })(),
-        field("Deposit amount (or percent)", cfg.payments.deposit, "value", { type: "number", min: 0, step: "any" }),
+        field("Deposit amount (KSh, or percent)", cfg.payments.deposit, "value", { type: "number", min: 0, step: "any" }),
         listBlock(cfg.payments.methods, function (m) {
-          return [field("Method", m, "type", { list: "paytypes", ph: "Cash App" }),
-            field("Details", m, "detail", { hint: "Your $cashtag, @venmo name, Zelle email or phone, M-Pesa number, or a short note." }),
-            field("Payment link (optional)", m, "link", { ph: "https://", hint: "Leave empty and a link is built for Cash App, Venmo and PayPal. Paste your Stripe or other payment link here." }),
+          return [field("Method", m, "type", { list: "paytypes", ph: "M-Pesa" }),
+            field("Details", m, "detail", { hint: "For M-Pesa, for example “Till 123456, Nyatop Beauty”. Or a short note like “Pay at the salon”." }),
+            field("Payment link (optional)", m, "link", { ph: "https://", hint: "Leave empty for most methods. Paste your PayPal or Stripe payment link here if you have one." }),
             check("Show on website", m, "on"), check("Use for deposits", m, "deposit")];
         }, function () { return { type: "", detail: "", link: "", on: true }; }, "Add a payment method")
       ]),
-      section("Colors", [h("div", { className: "grid" }, [field("Main color", b, "accent", { type: "color", hint: "Buttons and the booking band. Pick a darker color." }), field("Gold accent", b, "brass", { type: "color" })])]),
+      section("Colors", [h("div", { className: "grid" }, [field("Main color", b, "accent", { type: "color", hint: "Buttons and the booking band. Pick a darker color." }), field("Highlight color", b, "brass", { type: "color", hint: "Used for the logo word, the italic title line and the frame." })])]),
       section("Publishing (Cloudinary)", [
         h("p", { className: "muted", text: "Find these on the Cloudinary dashboard under Settings, API Keys. The API key and secret stay on this device only and are never added to your website." }),
         field("Cloud name", cfg.cloudinary, "cloudName", { hint: "Also put this once in the site’s config.json so visitors’ browsers know where to look." }),
