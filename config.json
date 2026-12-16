@@ -1,21 +1,21 @@
 {
   "business": {
-    "name": "Monte Salon",
-    "pill": "HAIR • BARBER • NAILS • SPA • VIRGINIA BEACH",
-    "line1": "Hair. Barber.",
-    "line2": "Nails. Spa.",
-    "line3": "One House.",
-    "intro": "Welcome to Monte Salon. Four studios under one roof: precision cuts and fades, gel and nail art, massage and skin care. Call or WhatsApp +19482127239 to book your visit.",
-    "servicesNote": "Prices are starting prices. Length, thickness and products change the final price, which we confirm before we start.",
-    "address": "5309 Headdress Ct, Virginia Beach, VA 23464, USA",
-    "phone": "+19482127239",
-    "whatsapp": "+19482127239",
-    "mapQuery": "5309 Headdress Ct, Virginia Beach, VA 23464, USA",
-    "timezone": "America/New_York",
-    "currency": "USD",
-    "locale": "en-US",
-    "accent": "#2C4636",
-    "brass": "#8F6B2E"
+    "name": "Nyatop Beauty & Cosmetics",
+    "pill": "HAIR • BARBER • NAILS • SPA • MOLO, KENYA",
+    "line1": "Look Good.",
+    "line2": "Feel Good.",
+    "line3": "Live Beautiful.",
+    "intro": "Welcome to Nyatop Beauty & Cosmetics. Braids and hair styling, nails, massage and skin care, plus cosmetics, all in one place. Call or WhatsApp 0706 111 542 to book your visit.",
+    "servicesNote": "Prices are in Kenya Shillings (KSh) and are starting prices. Length, thickness and products change the final price, which we confirm before we start.",
+    "address": "Nyatop Beauty & Cosmetics, C56, Molo, Kenya (PPXM+PMQ)",
+    "phone": "+254706111542",
+    "whatsapp": "+254706111542",
+    "mapQuery": "PPXM+PMQ Nyatop Beauty & Cosmetics, Molo, Kenya",
+    "timezone": "Africa/Nairobi",
+    "currency": "KES",
+    "locale": "en-KE",
+    "accent": "#5E2A7E",
+    "brass": "#D6246E"
   },
   "images": {
     "hero": "https://images.unsplash.com/photo-1634480258143-ffb5e6df0029?auto=format&fit=crop&w=1000&q=70",
@@ -27,212 +27,67 @@
   "studios": {
     "hair": {
       "name": "Hair Studio",
-      "desc": "Cuts, color, braids, treatments. Lived-in tones that grow out beautifully."
+      "desc": "Braids, cuts, color and treatments. Neat styles that last."
     },
     "barber": {
-      "name": "Barber Atelier",
-      "desc": "Fades, scissor cuts, beard sculpt, hot towel. Quiet chairs, clean lines."
+      "name": "Barber",
+      "desc": "Fades, scissor cuts and beard shaping. Clean lines, every time."
     },
     "nails": {
-      "name": "Nail Lab",
-      "desc": "Gel, BIAB, extensions, art. Dust-free, long-lasting, gentle on nails."
+      "name": "Nail Studio",
+      "desc": "Gel, extensions and nail art. Long-lasting and gentle on nails."
     },
     "spa": {
       "name": "Spa & Skin",
-      "desc": "Massage, facials, waxing, body rituals. Calm room, warm light."
+      "desc": "Massage, facials, waxing and body care. A calm room to unwind."
     }
   },
   "stats": [
     {
-      "v": "4",
-      "l": "Studios"
+      "v": "Look",
+      "l": "Good"
     },
     {
-      "v": "12",
-      "l": "Specialists"
+      "v": "Feel",
+      "l": "Good"
     },
     {
-      "v": "4.9",
-      "l": "Google rating"
+      "v": "Live",
+      "l": "Beautiful"
     }
   ],
   "services": [
-    {
-      "n": "Women’s cut and style",
-      "d": "60 min",
-      "p": 2500,
-      "c": "hair"
-    },
-    {
-      "n": "Wash, blow-dry and style",
-      "d": "45 min",
-      "p": 3000,
-      "c": "hair"
-    },
-    {
-      "n": "Gloss and tone",
-      "d": "45 min",
-      "p": 3500,
-      "c": "hair"
-    },
-    {
-      "n": "Deep conditioning treatment",
-      "d": "30 min",
-      "p": 3000,
-      "c": "hair"
-    },
-    {
-      "n": "Box or knotless braids",
-      "d": "4 hr",
-      "p": 5000,
-      "c": "hair"
-    },
-    {
-      "n": "Full color",
-      "d": "2 hr",
-      "p": 6000,
-      "c": "hair"
-    },
-    {
-      "n": "Highlights or balayage",
-      "d": "3 hr",
-      "p": 9000,
-      "c": "hair"
-    },
-    {
-      "n": "Classic cut and fade",
-      "d": "40 min",
-      "p": 1500,
-      "c": "barber"
-    },
-    {
-      "n": "Kids’ cut",
-      "d": "30 min",
-      "p": 1500,
-      "c": "barber"
-    },
-    {
-      "n": "Beard sculpt and hot towel",
-      "d": "30 min",
-      "p": 1500,
-      "c": "barber"
-    },
-    {
-      "n": "Scissor cut",
-      "d": "50 min",
-      "p": 2000,
-      "c": "barber"
-    },
-    {
-      "n": "Cut and beard together",
-      "d": "70 min",
-      "p": 3000,
-      "c": "barber"
-    },
-    {
-      "n": "Gel manicure",
-      "d": "45 min",
-      "p": 1800,
-      "c": "nails"
-    },
-    {
-      "n": "Nail art, per set",
-      "d": "30 min",
-      "p": 2000,
-      "c": "nails"
-    },
-    {
-      "n": "Gel pedicure",
-      "d": "60 min",
-      "p": 2500,
-      "c": "nails"
-    },
-    {
-      "n": "BIAB overlay",
-      "d": "75 min",
-      "p": 2800,
-      "c": "nails"
-    },
-    {
-      "n": "Extensions, full set",
-      "d": "2 hr",
-      "p": 3500,
-      "c": "nails"
-    },
-    {
-      "n": "Swedish massage",
-      "d": "60 min",
-      "p": 3000,
-      "c": "spa"
-    },
-    {
-      "n": "Full leg wax",
-      "d": "40 min",
-      "p": 3500,
-      "c": "spa"
-    },
-    {
-      "n": "Hydrating facial",
-      "d": "60 min",
-      "p": 4000,
-      "c": "spa"
-    },
-    {
-      "n": "Deep tissue massage",
-      "d": "90 min",
-      "p": 4500,
-      "c": "spa"
-    },
-    {
-      "n": "Body scrub ritual",
-      "d": "75 min",
-      "p": 5500,
-      "c": "spa"
-    }
+    { "n": "Women’s cut and style", "d": "60 min", "p": 50000, "c": "hair" },
+    { "n": "Wash, blow-dry and style", "d": "45 min", "p": 60000, "c": "hair" },
+    { "n": "Gloss and tone", "d": "45 min", "p": 100000, "c": "hair" },
+    { "n": "Deep conditioning treatment", "d": "30 min", "p": 80000, "c": "hair" },
+    { "n": "Box or knotless braids", "d": "4 hr", "p": 250000, "c": "hair" },
+    { "n": "Full color", "d": "2 hr", "p": 200000, "c": "hair" },
+    { "n": "Highlights or balayage", "d": "3 hr", "p": 350000, "c": "hair" },
+    { "n": "Classic cut and fade", "d": "40 min", "p": 20000, "c": "barber" },
+    { "n": "Kids’ cut", "d": "30 min", "p": 15000, "c": "barber" },
+    { "n": "Beard sculpt and hot towel", "d": "30 min", "p": 20000, "c": "barber" },
+    { "n": "Scissor cut", "d": "50 min", "p": 30000, "c": "barber" },
+    { "n": "Cut and beard together", "d": "70 min", "p": 35000, "c": "barber" },
+    { "n": "Gel manicure", "d": "45 min", "p": 80000, "c": "nails" },
+    { "n": "Nail art, per set", "d": "30 min", "p": 50000, "c": "nails" },
+    { "n": "Gel pedicure", "d": "60 min", "p": 120000, "c": "nails" },
+    { "n": "BIAB overlay", "d": "75 min", "p": 150000, "c": "nails" },
+    { "n": "Extensions, full set", "d": "2 hr", "p": 200000, "c": "nails" },
+    { "n": "Swedish massage", "d": "60 min", "p": 250000, "c": "spa" },
+    { "n": "Full leg wax", "d": "40 min", "p": 100000, "c": "spa" },
+    { "n": "Hydrating facial", "d": "60 min", "p": 200000, "c": "spa" },
+    { "n": "Deep tissue massage", "d": "90 min", "p": 350000, "c": "spa" },
+    { "n": "Body scrub ritual", "d": "75 min", "p": 300000, "c": "spa" }
   ],
   "hours": [
-    {
-      "day": "Sunday",
-      "closed": false,
-      "open": 9,
-      "close": 20
-    },
-    {
-      "day": "Monday",
-      "closed": false,
-      "open": 9,
-      "close": 20
-    },
-    {
-      "day": "Tuesday",
-      "closed": false,
-      "open": 9,
-      "close": 20
-    },
-    {
-      "day": "Wednesday",
-      "closed": false,
-      "open": 9,
-      "close": 20
-    },
-    {
-      "day": "Thursday",
-      "closed": false,
-      "open": 9,
-      "close": 20
-    },
-    {
-      "day": "Friday",
-      "closed": false,
-      "open": 9,
-      "close": 20
-    },
-    {
-      "day": "Saturday",
-      "closed": false,
-      "open": 9,
-      "close": 20
-    }
+    { "day": "Sunday", "closed": false, "open": 9, "close": 20 },
+    { "day": "Monday", "closed": false, "open": 9, "close": 20 },
+    { "day": "Tuesday", "closed": false, "open": 9, "close": 20 },
+    { "day": "Wednesday", "closed": false, "open": 9, "close": 20 },
+    { "day": "Thursday", "closed": false, "open": 9, "close": 20 },
+    { "day": "Friday", "closed": false, "open": 9, "close": 20 },
+    { "day": "Saturday", "closed": false, "open": 9, "close": 20 }
   ],
   "team": [],
   "cloudinary": {
@@ -249,8 +104,8 @@
         "deposit": false
       },
       {
-        "type": "Card",
-        "detail": "Credit and debit cards accepted at the salon",
+        "type": "M-Pesa",
+        "detail": "Pay by M-Pesa at the salon",
         "link": "",
         "on": true,
         "deposit": false
